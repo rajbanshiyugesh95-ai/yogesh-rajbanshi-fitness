@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yogesh Rajbanshi Fitness</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset and Enhanced Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Mobile-First Layout */
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Premium Header with Glass Effect */
+        .header {
+            text-align: center;
+            padding: 40px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 50%, #1e40af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.15rem;
+            font-weight: 500;
+        }
+
+        /* Premium Navigation with Glass Morphism */
+        .nav {
+            display: flex;
+            padding: 20px 25px;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn.active,
+        .nav-btn:active {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-color: rgba(59, 130, 246, 0.5);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Content Sections with Premium Cards */
+        .section {
+            display: none;
+            flex: 1;
+            padding: 35px 25px;
+            overflow-y: auto;
+        }
+
+        .section.active {
+            display: block;
+            animation: slideUpIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideUpIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Enhanced Workout Cards */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-align: center;
+            margin-bottom: 35px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .workout-day {
+            margin-bottom: 25px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+        }
+
+        .workout-day:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .day-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .workout-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .workout-item:last-child {
+            border-bottom: none;
+        }
+
+        .workout-item:hover {
+            padding-left: 10px;
+        }
+
+        .workout-name {
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.05rem;
+        }
+
+        /* Premium Complete Button */
+        .complete-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+            min-width: 100px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .complete-btn.completed {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            box-shadow: 0 8px 25px rgba(107, 114, 128, 0.4);
+            cursor: not-allowed;
+            transform: scale(0.95);
+        }
+
+        .complete-btn:hover:not(.completed) {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Enhanced Progress Section */
+        .progress-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: conic-gradient(#3b82f6 0deg 0deg, rgba(255,255,255,0.1) 0deg 360deg);
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            box-shadow: 0 20px 50px rgba(59, 130, 246, 0.4);
+            position: relative;
+        }
+
+        .progress-circle::before {
+            content: '';
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-text {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Enhanced BMI Calculator */
+        .bmi-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .input-group label {
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.05rem;
+        }
+
+        .input-group input {
+            padding: 20px 25px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 1.15rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            transition: all 0.4s ease;
+            font-weight: 500;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+            transform: scale(1.02);
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 22px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(59, 130, 246, 0.6);
+        }
+
+        /* Enhanced BMI Result */
+        .bmi-result {
+            text-align: center;
+            padding: 35px 25px;
+            border-radius: 25px;
+            margin-top: 25px;
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .bmi-value {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            letter-spacing: -2px;
+        }
+
+        .bmi-category {
+            font-size: 1.4rem;
+            font-weight: 800;
+            padding: 15px 35px;
+            border-radius: 50px;
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .bmi-normal { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .bmi-overweight { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+        .bmi-underweight { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; }
+        .bmi-obese { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+
+        /* Enhanced Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .scroll-top.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounceIn 0.6s ease;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 25px 50px rgba(59, 130, 246, 0.6);
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Perfect Mobile Responsiveness */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 5px;
+            }
+            
+            .nav {
+                padding: 15px 20px;
+                gap: 8px;
+            }
+            
+            .nav-btn {
+                padding: 14px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .section {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Premium Header -->
+        <header class="header">
+            <h1 class="logo">Yogesh Rajbanshi Fitness</h1>
+            <p class="tagline">Transform Your Body • Week by Week</p>
+        </header>
+
+        <!-- Premium Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" onclick="showSection('workout')">
+                <i class="fas fa-dumbbell"></i>
+                <span>Workout</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('bmi')">
+                <i class="fas fa-weight-hanging"></i>
+                <span>BMI</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('progress')">
+                <i class="fas fa-trophy"></i>
+                <span>Progress</span>
+            </button>
+        </nav>
+
+        <!-- Workout Plan Section -->
+        <section id="workout" class="section active">
+            <h2 class="section-title">📅 Weekly Plan</h2>
+            
+            <!-- Monday -->
+            <div class="workout-day">
+                <h3 class="day-title">
+                    <i class="fas fa-calendar-day"></i> 
+                    Monday - Push Day
+                </h3>
+                <div class="workout-item">
+                    <span class="workout-name">💪 Push-ups (3x15)</span>
+                    <button class="complete-btn" onclick="toggleComplete(this, 'monday-pushups')">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                </div>
+                <div class="workout-item">
+                    <span class="workout-name">🪨 Plank (3x30s)</span>
+                    <button class="complete-btn" onclick="toggleComplete(this, 'monday-plank')">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                </div>
+            </div>
+
+            <!-- Wednesday -->
+            <div class="workout-day">
+                <h3 class="day-title">
+                    <i class="fas fa-calendar-day"></i> 
+                    Wednesday - Abs Day
+                </h3>
+                <div class="workout-item">
+                    <span class="workout-name">🏋️ Crunches (3x20)</span>
+                    <button class="complete-btn" onclick="toggleComplete(this, 'wednesday-crunches')">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                </div>
+                <div class="workout-item">
+                    <span class="workout-name">🦵 Leg Raises (3x15)</span>
+                   
